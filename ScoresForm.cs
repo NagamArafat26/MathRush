@@ -53,7 +53,12 @@ namespace Matematik_koşusu_oyunu
             grafik.ChartAreas.Add(alan);
 
             Series seri = new Series("Score");
-            seri.ChartType = SeriesChartType.Column;
+            seri.ChartType = SeriesChartType.Line;
+            seri.Color = yazi;
+            seri.BorderWidth = 3;
+            seri.MarkerStyle = MarkerStyle.Circle;
+            seri.MarkerSize = 14;
+            seri.IsXValueIndexed = true;
             seri.IsValueShownAsLabel = true;
             seri.LabelForeColor = yazi;
             grafik.Series.Add(seri);
@@ -61,8 +66,8 @@ namespace Matematik_koşusu_oyunu
             int adet = Math.Min(10, _skorlar.Count);
             for (int i = adet - 1; i >= 0; i--)
             {
-                int nokta = seri.Points.AddXY((adet - i).ToString(), int.Parse(_skorlar[i][1]));
-                seri.Points[nokta].Color = renkler[nokta % 3];
+                int nokta = seri.Points.AddXY(adet - i, int.Parse(_skorlar[i][1]));
+                seri.Points[nokta].MarkerColor = renkler[nokta % 3];
             }
             pnlGrafik.Controls.Add(grafik);
         }
